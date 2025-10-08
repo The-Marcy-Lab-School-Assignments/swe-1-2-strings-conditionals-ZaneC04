@@ -1,25 +1,93 @@
-const measureRain = () => {
+const measureRain = (inches) => {
+  if (inches >= 6) {
+    return "flood"
+  } else if (inches < 6 && inches >= 4) {
+    return "rainy"
+  } else if (inches < 5 && inches >= 2) {
+    return "average"
+  } else if (inches < 3 && inches > 0) {
+    return "dry"
+  } else {
+    return "drought"
+  }
 };
 
-const happyBirthdayPet = () => {
+const happyBirthdayPet = (breed, age) => {
+  if (breed === "snake") {
+    return 'Hiss hiss!'
+  } else if (breed === "cat" && age < 5) {
+    return 'Mew mew!'
+  } else if (breed === "cat" && age >= 5) {
+    return 'Meow meow!'
+  } else if (breed === "dog" && age < 5) {
+    return 'Arf arf!'
+  } else if (breed === "dog" && age >= 5 && age < 10) {
+    return 'Woof woof!'
+  } else if (breed === "dog" && age >= 10) {
+    return 'Boof!'
+  } else {
+    return 'Happy birthday!'
+  }
 };
 
-const funTypes = () => {
+const funTypes = (jsType) => {
+  if (typeof jsType === "string") {
+    return "That's just some text."
+  } else if (isNaN(jsType) === true && typeof jsType === "number") {
+    return "Well, now you're just showing off."
+  } else if (typeof jsType === "number") {
+    return "That's a good number."
+  } else if (typeof jsType === "boolean") {
+    return "To bool, or not to bool?"
+  } else if (typeof jsType === "undefined") {
+    return "Nothing, but I didn't set that."
+  } else if (jsType === null) {
+    return "Nothing, and I did set that."
+  } else if (Array.isArray(jsType) === true) {
+    return "I order you to be indexed."
+  } else if (typeof jsType === 'object') {
+    return "Anybody got the key?"
+  }
 };
 
-const rounder = () => {
+const rounder = (float, roundingSetting) => {
+  if (roundingSetting === "up") {
+    return Math.ceil(float)
+  } else if (roundingSetting === "down") {
+    return Math.floor(float)
+  } else if (roundingSetting === "honest") {
+    return Math.round(float)
+  }
 };
 
-const formatName = () => {
+const formatName = (first, last) => {
+  let firstName = first.charAt(0).toUpperCase() + first.slice(1).toLowerCase();
+  let lastName = last.charAt(0).toUpperCase() + last.slice(1).toLowerCase();
+  return `${firstName} ${lastName}`
 };
 
-const extractDomain = () => {
+const extractDomain = (email) => {
+  let domain = ""
+  for (let i = 0; i <= email.length; i++) {
+    if (email[i] === "@") {
+      domain += email.slice(i + 1);
+    }
+  }
+  return domain
 };
 
-const startsWithVowel = () => {
+const startsWithVowel = (str) => {
+  let vowels = "aeiouAEIOU"
+  if (vowels.includes(str[0]) === true) {
+    return true
+  } else {
+    return false
+  }
 };
 
-const rotate = () => {
+const rotate = (str, num) => {
+  const length = str.length
+  return str.slice(str.length - num) + str.slice(0, length - num);
 };
 
 module.exports = {
